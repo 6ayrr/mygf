@@ -120,6 +120,39 @@ h2{
   margin:0;
   text-shadow:3px 3px 0 #fff,0 6px 20px rgba(232,40,79,.35);
 }
+
+/* زر كتم/تشغيل الأغنية الثابت */
+#audio-toggle-btn{
+  position:fixed;
+  bottom:max(18px,env(safe-area-inset-bottom,18px));
+  left:18px;
+  z-index:140;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:10px 16px;
+  border-radius:999px;
+  border:2px solid #fff;
+  background:rgba(58,18,38,.88);
+  -webkit-backdrop-filter:blur(10px);
+  backdrop-filter:blur(10px);
+  color:#fff;
+  font:900 14px Cairo,sans-serif;
+  box-shadow:0 8px 22px rgba(0,0,0,.35);
+  transition:transform .15s ease,background .2s ease;
+}
+#audio-toggle-btn:active{transform:scale(.95)}
+#audio-toggle-btn.is-muted{background:rgba(168,22,54,.92)}
+#yt-audio-host{
+  position:fixed;
+  width:1px;
+  height:1px;
+  opacity:0;
+  pointer-events:none;
+  left:-9999px;
+  top:-9999px;
+}
+
 #gate{
   position:fixed;
   inset:0;
@@ -512,12 +545,23 @@ button{font-family:inherit}
   font-weight:700;
 }
 .hands{font-size:64px}
-footer{padding:30px 18px 60px;text-align:center}
-#finmsg,section>p{text-shadow:0 0 8px #fff,0 0 3px #fff}
+footer{padding:30px 18px 80px;text-align:center}
+#finmsg{
+  font:700 clamp(28px,5.2vw,40px) 'Aref Ruqaa',Cairo,serif;
+  color:#fff0f6;
+  min-height:54px;
+  margin:14px 0 0;
+  letter-spacing:.3px;
+  text-shadow:
+    0 0 6px #ffffff,
+    0 0 14px #ff4f86,
+    0 0 28px #e8284f,
+    0 2px 10px rgba(0,0,0,.55);
+}
+section>p{text-shadow:0 0 8px #fff,0 0 3px #fff}
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]) h2,
   :root:not([data-theme="light"]) .hint,
-  :root:not([data-theme="light"]) #finmsg,
   :root:not([data-theme="light"]) section>p{
     text-shadow:0 0 10px #3a1226;
   }
@@ -577,6 +621,12 @@ footer{padding:30px 18px 60px;text-align:center}
 </style>
 </head>
 <body>
+
+<div id="yt-audio-host" aria-hidden="true"></div>
+<button id="audio-toggle-btn" class="is-muted" type="button" aria-pressed="true" title="كتم أو تشغيل الأغنية">
+  <span id="audio-icon">🔇</span>
+  <span id="audio-label">الصوت مكتوم (30%)</span>
+</button>
 
 <div id="ios-toast" role="status" aria-live="polite">
   <div class="ios-icon">
@@ -702,7 +752,7 @@ footer{padding:30px 18px 60px;text-align:center}
 
   <footer>
     <button class="big" id="fin">اضغطي هنا</button>
-    <p id="finmsg" style="font:700 24px 'Aref Ruqaa',Cairo,serif;color:var(--red);min-height:44px"></p>
+    <p id="finmsg"></p>
   </footer>
 </div>
 
@@ -711,6 +761,68 @@ footer{padding:30px 18px 60px;text-align:center}
   var $=function(s){return document.querySelector(s)};
   var paused=false,adminLocked=false;
   document.addEventListener('visibilitychange',function(){paused=document.hidden});
+
+  /* مشغل الأغنية (وائل جسار - غريبة الناس) بصوت 30% */
+  var AUDIO_VOL=30,ytPlayer=null,ytReady=false,userMuted=false,pendingUnmute=false;
+  var audioBtn=$('#audio-toggle-btn'),audioIcon=$('#audio-icon'),audioLabel=$('#audio-label');
+
+  function syncAudioUi(muted){
+    audioBtn.classList.toggle('is-muted',muted);
+    audioBtn.setAttribute('aria-pressed',String(muted));
+    audioIcon.textContent=muted?'🔇':'🔊';
+    audioLabel.textContent=muted?'الصوت مكتوم (30%)':'الصوت شغال (30%)';
+  }
+  syncAudioUi(true);
+
+  function applyAudioState(muted){
+    userMuted=muted;
+    syncAudioUi(muted);
+    if(!ytReady || !ytPlayer)return;
+    try{
+      if(muted){
+        ytPlayer.mute();
+      }else{
+        ytPlayer.unMute();
+        ytPlayer.setVolume(AUDIO_VOL);
+        ytPlayer.playVideo();
+      }
+    }catch(_){}
+  }
+
+  function unlockAudioOnGesture(){
+    if(userMuted)return;
+    pendingUnmute=true;
+    if(ytReady && ytPlayer){
+      applyAudioState(false);
+      pendingUnmute=false;
+    }
+  }
+
+  audioBtn.addEventListener('click',function(){
+    applyAudioState(!userMuted);
+  });
+
+  window.onYouTubeIframeAPIReady=function(){
+    ytPlayer=new YT.Player('yt-audio-host',{
+      videoId:'ng-IH18Mtz0',
+      playerVars:{autoplay:1,mute:1,loop:1,playlist:'ng-IH18Mtz0',controls:0,rel:0},
+      events:{
+        onReady:function(ev){
+          ytReady=true;
+          ev.target.setVolume(AUDIO_VOL);
+          ev.target.mute();
+          ev.target.playVideo();
+          if(pendingUnmute && !userMuted){
+            applyAudioState(false);
+            pendingUnmute=false;
+          }
+        }
+      }
+    });
+  };
+  var ytScript=document.createElement('script');
+  ytScript.src='https://www.youtube.com/iframe_api';
+  document.head.appendChild(ytScript);
 
   function burst(x,y,n){
     for(var i=0;i<n;i++){
@@ -899,7 +1011,13 @@ footer{padding:30px 18px 60px;text-align:center}
   function loop(){raf=requestAnimationFrame(frame)}
   (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){sprites={};loop()});
 
-  $('#open').onclick=function(){$('#gate').classList.add('gone');gather=0;typeLetter();burst(innerWidth/2,innerHeight/2,12)};
+  $('#open').onclick=function(){
+    $('#gate').classList.add('gone');
+    gather=0;
+    typeLetter();
+    unlockAudioOnGesture();
+    burst(innerWidth/2,innerHeight/2,12);
+  };
 
   var msg='سلوى… <b>يا أحلى شي صار في حياتي</b>\nمادري كيف أشرح لك وش تعنين لي، بس أعرف إن يومي ما يكتمل إلا لما أسمع صوتك.\nضحكتك تصلّح كل شي، واسمك صار أحلى كلمة أكتبها.\nأنا ما أبغى من الدنيا إلا إنك تبقين جنبي، وأكون أنا سبب ابتسامتك كل يوم.\n<b>أحبك يا سلوى، وبحبك أكثر كل يوم</b>',started=false;
   function typeLetter(){
