@@ -46,22 +46,15 @@ body{
   min-height:100vh;
   background:linear-gradient(180deg,#2a0d1d 0%,#4e1834 52%,#230916 100%);
 }
-#stars-canvas{
+#stars-canvas,#bows-canvas{
   position:fixed;
   inset:0;
   width:100vw;
   height:100vh;
-  z-index:0;
   pointer-events:none;
 }
-#bows-canvas{
-  position:fixed;
-  inset:0;
-  width:100vw;
-  height:100vh;
-  z-index:1;
-  pointer-events:none;
-}
+#stars-canvas{z-index:0}
+#bows-canvas{z-index:1}
 
 /* نظام الصفحات */
 .pages-wrap{
@@ -71,7 +64,7 @@ body{
   display:flex;
   align-items:center;
   justify-content:center;
-  padding:56px 18px 104px;
+  padding:56px 18px 118px;
 }
 .page{
   display:none;
@@ -87,29 +80,30 @@ body{
   to{opacity:1;transform:translateY(0) scale(1)}
 }
 
-/* شريط التنقل بنفس مستوى زر الصوت */
+/* شريط التنقل في الوسط تمامًا */
 .pager-bar{
   position:fixed;
   bottom:max(14px,env(safe-area-inset-bottom,14px));
-  right:18px;
+  left:50%;
+  transform:translateX(-50%);
   z-index:135;
   display:inline-flex;
   align-items:center;
-  gap:8px;
-  padding:7px 12px;
+  gap:10px;
+  padding:7px 14px;
   border-radius:999px;
-  background:rgba(58,18,38,.9);
+  background:rgba(58,18,38,.92);
   -webkit-backdrop-filter:blur(10px);
   backdrop-filter:blur(10px);
   border:2px solid rgba(255,255,255,.85);
   box-shadow:0 8px 22px rgba(0,0,0,.35);
   color:#fff;
-  max-width:calc(100vw - 210px);
+  white-space:nowrap;
 }
 .pager-btn{
   border:none;
   border-radius:999px;
-  padding:5px 12px;
+  padding:5px 14px;
   background:rgba(232,40,79,.96);
   color:#fff;
   font:900 13px Cairo,sans-serif;
@@ -137,10 +131,10 @@ h2{
   text-shadow:3px 3px 0 #fff,0 6px 20px rgba(232,40,79,.35);
 }
 
-/* زر كتم/تشغيل الأغنية الثابت */
+/* زر كتم/تشغيل الأغنية */
 #audio-toggle-btn{
   position:fixed;
-  bottom:max(14px,env(safe-area-inset-bottom,14px));
+  bottom:max(68px,calc(env(safe-area-inset-bottom,0px) + 64px));
   left:18px;
   z-index:140;
   display:inline-flex;
@@ -198,7 +192,7 @@ button{font-family:inherit}
   background:rgba(255,255,255,.06);
   border:1.5px solid rgba(255,194,217,.35);
 }
-#c{width:100%;height:100%;display:block;touch-action:pan-y;transition:filter .35s ease}
+#c{width:100%;height:100%;display:block;touch-action:none;transition:filter .35s ease}
 #stage.is-spoiler #c{filter:blur(18px) brightness(.72);pointer-events:none}
 .spoiler-cover{
   position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;
@@ -211,11 +205,11 @@ button{font-family:inherit}
 .eye-note{font:700 14px Cairo,sans-serif;color:#3d0f25;background:rgba(255,255,255,.88);padding:6px 14px;border-radius:999px}
 .hint{font-size:14px;color:#ffe6f2;opacity:.92;margin:0}
 
-/* رسالة نيون كبيرة وواضحة */
+/* رسالة الصفحة الثانية بخط عربي عادي وواضح + نيون */
 .letter{
   border-radius:26px;
   padding:30px 24px;
-  font:700 clamp(25px,4.5vw,32px)/2.05 'Aref Ruqaa',Cairo,serif;
+  font:700 clamp(21px,3.6vw,27px)/2.05 'Cairo',Tahoma,sans-serif;
   min-height:270px;
   text-align:right;
   color:#fff4f9;
@@ -224,9 +218,13 @@ button{font-family:inherit}
   backdrop-filter:blur(10px);
   border:1.5px solid rgba(255,194,217,.75);
   box-shadow:0 10px 30px rgba(0,0,0,.35),0 0 24px rgba(255,79,134,.24);
-  text-shadow:0 0 6px #ffffff,0 0 14px #ff4f86,0 0 26px #e8284f,0 2px 8px rgba(0,0,0,.65);
+  text-shadow:0 0 6px #ffffff,0 0 14px #ff4f86,0 0 24px #e8284f,0 2px 8px rgba(0,0,0,.65);
 }
-.letter b{color:#ffffff;text-shadow:0 0 8px #ffffff,0 0 18px #ff7eb6,0 0 34px #ff2e63,0 2px 10px rgba(0,0,0,.7)}
+.letter b{
+  font-weight:900;
+  color:#ffffff;
+  text-shadow:0 0 8px #ffffff,0 0 18px #ff7eb6,0 0 32px #ff2e63,0 2px 10px rgba(0,0,0,.7);
+}
 .cur{display:inline-block;width:2px;background:#fff;box-shadow:0 0 10px #ff4f86;height:1em;vertical-align:middle;animation:bl .7s steps(1) infinite}
 @keyframes bl{50%{opacity:0}}
 
@@ -323,8 +321,8 @@ button{font-family:inherit}
   pointer-events:none;
 }
 @media (max-width:600px){
-  .pager-bar{right:10px;padding:6px 10px;gap:6px;max-width:calc(100vw - 176px)}
-  .pager-btn{padding:5px 9px;font-size:12px}
+  .pager-bar{padding:6px 10px;gap:6px}
+  .pager-btn{padding:5px 10px;font-size:12px}
   #audio-toggle-btn{left:10px;padding:8px 12px;font-size:12px}
 }
 </style>
@@ -436,7 +434,7 @@ button{font-family:inherit}
         </button>
         <span class="eye-note">قفلي القلب يروحي عشان تقدرين تتحكمين بالموقع كامل</span>
       </div>
-      <p class="hint">لفّيه بإصبعك، وكبّريه بإصبعين</p>
+      <p class="hint">لفّيه بإصبعك، وكبّريه بإصبعين أو عجلة الماوس</p>
     </section>
 
     <section class="page" data-page="1">
@@ -507,6 +505,7 @@ button{font-family:inherit}
     prevBtn.disabled=currentPage===0;
     nextBtn.disabled=currentPage===pages.length-1;
     if(currentPage===1)typeLetter();
+    if(currentPage===0)size();
   }
   pages.forEach(function(_,i){
     var dot=document.createElement('button');
@@ -578,6 +577,7 @@ button{font-family:inherit}
   var cv=$('#c'),cx=cv.getContext('2d'),W,H,dpr=Math.min(devicePixelRatio||1,1.25);
   function size(){var r=cv.getBoundingClientRect();if(!r.width||!r.height)return;W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
   size();
+  addEventListener('resize',function(){sizeStars();sizeBows();size()});
   var cols=['#e8284f','#ff4f86','#ff6fa5','#c2185b','#ff3d6e'],words=['S','S','S','Salwa','سلوى'],sprites={};
   function sprite(w,c){var k=w+c;if(sprites[k])return sprites[k];var cn=document.createElement('canvas'),x=cn.getContext('2d'),fs=80;var fontStr=w==='سلوى'?'700 '+fs+'px "Aref Ruqaa",Cairo,sans-serif':'700 '+fs+'px Pacifico,Cairo,sans-serif';x.font=fontStr;var tw=Math.ceil(x.measureText(w).width)+18;cn.width=tw;cn.height=120;x=cn.getContext('2d');x.font=fontStr;x.fillStyle=c;x.textAlign='center';x.textBaseline='middle';x.fillText(w,tw/2,62);return sprites[k]=cn}
   var P=[],N=420;
@@ -589,9 +589,15 @@ button{font-family:inherit}
   heartEyeBtn.onclick=function(){setHeartSpoiler(!stageEl.classList.contains('is-spoiler'))};
   function np(){return Object.keys(ptr).length}
   function pdist(){var k=Object.keys(ptr),a=ptr[k[0]],b=ptr[k[1]];return Math.hypot(a.x-b.x,a.y-b.y)}
-  cv.addEventListener('pointerdown',function(e){if(adminLocked||stageEl.classList.contains('is-spoiler'))return;ptr[e.pointerId]={x:e.clientX,y:e.clientY};if(np()===1){drag=true;lx=e.clientX}else if(np()===2){drag=false;pd=pdist()}});
-  addEventListener('pointerup',function(e){delete ptr[e.pointerId];if(np()===0)drag=false});
+  cv.addEventListener('pointerdown',function(e){if(adminLocked||stageEl.classList.contains('is-spoiler'))return;ptr[e.pointerId]={x:e.clientX,y:e.clientY};try{cv.setPointerCapture(e.pointerId)}catch(_){}if(np()===1){drag=true;lx=e.clientX}else if(np()===2){drag=false;pd=pdist()}});
+  addEventListener('pointerup',function(e){delete ptr[e.pointerId];if(np()===1){lx=ptr[Object.keys(ptr)[0]].x;drag=true}else if(np()===0)drag=false});
+  addEventListener('pointercancel',function(e){delete ptr[e.pointerId];if(np()===0)drag=false});
   addEventListener('pointermove',function(e){if(adminLocked||stageEl.classList.contains('is-spoiler')||!ptr[e.pointerId])return;ptr[e.pointerId]={x:e.clientX,y:e.clientY};if(np()===2){var d=pdist();if(pd)zt=Math.max(1,Math.min(3,zt*d/pd));pd=d}else if(drag){ang+=(e.clientX-lx)*.01;vel=(e.clientX-lx)*.003;lx=e.clientX}});
+  cv.addEventListener('wheel',function(e){
+    if(adminLocked||stageEl.classList.contains('is-spoiler'))return;
+    e.preventDefault();
+    zt=Math.max(1,Math.min(3,zt*Math.exp(-e.deltaY*.002)));
+  },{passive:false});
   function ease(x){return x<0?0:x>1?1:1-Math.pow(1-x,3)}
   var out=new Array(N);
   function frame(){
@@ -664,7 +670,7 @@ button{font-family:inherit}
   function updateHKSize(){
     var r=hk.getBoundingClientRect();if(r.width>0){bw=r.width;bh=r.height}
     hx=Math.max(0,Math.min(innerWidth-bw,hx));
-    hy=Math.max(44,Math.min(innerHeight-bh-74,hy));
+    hy=Math.max(44,Math.min(innerHeight-bh-118,hy));
   }
   addEventListener('resize',updateHKSize);
   hk.addEventListener('pointerdown',function(e){
@@ -691,7 +697,7 @@ button{font-family:inherit}
   function hkLoop(now){
     if(!paused){
       if(!hDrag&&hWasThrown){
-        var floorY=innerHeight-bh-74;
+        var floorY=innerHeight-bh-118;
         var maxX=innerWidth-bw;
         if(!hSettling){
           hvy+=0.14;
