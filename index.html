@@ -650,7 +650,7 @@ button{font-family:inherit}
   items.forEach(function(t){var b=document.createElement('button');b.className='st';b.textContent=t;b.onclick=function(e){b.classList.toggle('on');burst(e.clientX,e.clientY,6)};g.appendChild(b)});
 
   var toastTimer=null;
-  function showIosToast(){var el=$('#ios-toast');clearTimeout(toastTimer);el.classList.remove('show');void el.offsetWidth;el.classList.add('show');toastTimer=setTimeout(function(){el.classList.remove('show')},5000)}
+  function showIosToast(){var el=$('#ios-toast');clearTimeout(toastTimer);el.classList.remove('show');void el.offsetWidth;el.classList.add('show');toastTimer=setTimeout(function(){el.classList.remove('show')},10000)}
 
   var qBday=$('#q-bday'),qLove=$('#q-love'),qLoveBtn=$('#q-love-btn'),q2Card=$('#q2-card'),q2Badge=$('#q2-badge'),q1Unlocked=false,q2AdvanceTimer=null;
   function checkBirthYear(e){
