@@ -71,7 +71,7 @@ body{
   display:flex;
   align-items:center;
   justify-content:center;
-  padding:28px 18px 128px;
+  padding:56px 18px 104px;
 }
 .page{
   display:none;
@@ -87,41 +87,40 @@ body{
   to{opacity:1;transform:translateY(0) scale(1)}
 }
 
-/* شريط التنقل في الوسط بعيدًا عن شارة الاستضافة */
+/* شريط التنقل بنفس مستوى زر الصوت */
 .pager-bar{
   position:fixed;
-  bottom:max(68px,calc(env(safe-area-inset-bottom,0px) + 64px));
-  left:50%;
-  transform:translateX(-50%);
+  bottom:max(14px,env(safe-area-inset-bottom,14px));
+  right:18px;
   z-index:135;
   display:inline-flex;
   align-items:center;
-  gap:10px;
-  padding:8px 16px;
+  gap:8px;
+  padding:7px 12px;
   border-radius:999px;
-  background:rgba(36,9,24,.88);
+  background:rgba(58,18,38,.9);
   -webkit-backdrop-filter:blur(10px);
   backdrop-filter:blur(10px);
-  border:1.5px solid rgba(255,255,255,.38);
-  box-shadow:0 10px 24px rgba(0,0,0,.35);
+  border:2px solid rgba(255,255,255,.85);
+  box-shadow:0 8px 22px rgba(0,0,0,.35);
   color:#fff;
-  max-width:calc(100vw - 24px);
+  max-width:calc(100vw - 210px);
 }
 .pager-btn{
   border:none;
   border-radius:999px;
-  padding:6px 14px;
-  background:rgba(232,40,79,.94);
+  padding:5px 12px;
+  background:rgba(232,40,79,.96);
   color:#fff;
   font:900 13px Cairo,sans-serif;
 }
 .pager-btn:disabled{opacity:.35}
-.pager-dots{display:inline-flex;gap:6px;align-items:center}
+.pager-dots{display:inline-flex;gap:5px;align-items:center}
 .pager-dot{
-  width:8px;height:8px;border-radius:50%;
+  width:7px;height:7px;border-radius:50%;
   background:rgba(255,255,255,.32);border:none;padding:0;
 }
-.pager-dot.active{width:20px;border-radius:999px;background:#ff7eb6}
+.pager-dot.active{width:16px;border-radius:999px;background:#ff7eb6}
 
 h2{
   font:700 32px 'Aref Ruqaa',Cairo,serif;
@@ -147,14 +146,14 @@ h2{
   display:inline-flex;
   align-items:center;
   gap:8px;
-  padding:10px 16px;
+  padding:9px 15px;
   border-radius:999px;
   border:2px solid #fff;
-  background:rgba(58,18,38,.88);
+  background:rgba(58,18,38,.9);
   -webkit-backdrop-filter:blur(10px);
   backdrop-filter:blur(10px);
   color:#fff;
-  font:900 14px Cairo,sans-serif;
+  font:900 13px Cairo,sans-serif;
   box-shadow:0 8px 22px rgba(0,0,0,.35);
 }
 #audio-toggle-btn.is-muted{background:rgba(168,22,54,.92)}
@@ -191,11 +190,11 @@ button{font-family:inherit}
 /* مسرح القلب */
 #stage{
   position:relative;
-  height:min(54vh,430px);
+  height:min(48vh,380px);
   border-radius:28px;
   overflow:hidden;
   max-width:720px;
-  margin:14px auto 0;
+  margin:12px auto 0;
   background:rgba(255,255,255,.06);
   border:1.5px solid rgba(255,194,217,.35);
 }
@@ -294,7 +293,7 @@ button{font-family:inherit}
 .b{position:fixed;pointer-events:none;z-index:130;color:#ff4f86;font-size:22px;animation:up 1.2s ease-out forwards}
 @keyframes up{to{transform:translate(var(--dx),var(--dy)) scale(.4);opacity:0}}
 
-/* رأس هيلو كيتي ثابت في الوسط حتى يُلمس */
+/* رأس هيلو كيتي */
 #hk-moon-ball{
   position:fixed;
   top:0;left:0;
@@ -322,6 +321,11 @@ button{font-family:inherit}
   font:700 13px Cairo,sans-serif;
   white-space:nowrap;
   pointer-events:none;
+}
+@media (max-width:600px){
+  .pager-bar{right:10px;padding:6px 10px;gap:6px;max-width:calc(100vw - 176px)}
+  .pager-btn{padding:5px 9px;font-size:12px}
+  #audio-toggle-btn{left:10px;padding:8px 12px;font-size:12px}
 }
 </style>
 </head>
@@ -598,7 +602,6 @@ button{font-family:inherit}
 
   $('#open').onclick=function(){$('#gate').classList.add('gone');gather=0;unlockAudioOnGesture();burst(innerWidth/2,innerHeight/2,12);size()};
 
-  /* الرسالة الكبيرة تبقى بدون انتقال تلقائي */
   var msg='سلوى… <b>يا أحلى شي صار في حياتي</b>\nمادري كيف أشرح لك وش تعنين لي، بس أعرف إن يومي ما يكتمل إلا لما أسمع صوتك.\nضحكتك تصلّح كل شي، واسمك صار أحلى كلمة أكتبها.\nأنا ما أبغى من الدنيا إلا إنك تبقين جنبي، وأكون أنا سبب ابتسامتك كل يوم.\n<b>أحبك يا سلوى، وبحبك أكثر كل يوم</b>',started=false;
   function typeLetter(){
     if(started)return;started=true;var el=$('#letter'),i=0,o='';
@@ -611,7 +614,6 @@ button{font-family:inherit}
   var toastTimer=null;
   function showIosToast(){var el=$('#ios-toast');clearTimeout(toastTimer);el.classList.remove('show');void el.offsetWidth;el.classList.add('show');toastTimer=setTimeout(function(){el.classList.remove('show')},5000)}
 
-  /* بعد جواب 2005: انتقال تلقائي إلى السؤال الثاني مع تركيز عليه */
   var qBday=$('#q-bday'),qLove=$('#q-love'),qLoveBtn=$('#q-love-btn'),q2Card=$('#q2-card'),q2Badge=$('#q2-badge'),q1Unlocked=false,q2AdvanceTimer=null;
   function checkBirthYear(e){
     var val=(qBday.value||'').trim();
@@ -652,19 +654,21 @@ button{font-family:inherit}
   var fm=['أحبك يا سلوى','أنتِ كل شي حلو بحياتي','ما راح أتعب من حبك أبد','لك مني حب لين آخر العمر'],fi=0;
   $('#fin').onclick=function(e){$('#finmsg').textContent=fm[fi++%fm.length];var r=e.target.getBoundingClientRect();burst(r.left+r.width/2,r.top,14)};
 
+  /* رأس هيلو كيتي: يبدأ في الوسط، وعند الرمي يهدأ بعد ثانية من وصوله للأرض ويبقى مكانه */
   var hk=$('#hk-moon-ball'),bw=118,bh=96;
-  var homeX=(innerWidth-bw)/2,homeY=(innerHeight-bh)/2-20;
-  var hx=homeX,hy=homeY,hvx=0,hvy=0,hrot=0,hvr=0;
+  var hx=(innerWidth-bw)/2,hy=(innerHeight-bh)/2-20;
+  var hvx=0,hvy=0,hrot=0,hvr=0;
   var hDrag=false,hOffX=0,hOffY=0,lastPX=0,lastPY=0,lastPT=0;
+  var hSettling=false,hSettleStart=0,hWasThrown=false;
 
   function updateHKSize(){
     var r=hk.getBoundingClientRect();if(r.width>0){bw=r.width;bh=r.height}
-    homeX=(innerWidth-bw)/2;homeY=(innerHeight-bh)/2-20;
-    if(!hDrag&&Math.hypot(hvx,hvy)<0.05){hx=homeX;hy=homeY}
+    hx=Math.max(0,Math.min(innerWidth-bw,hx));
+    hy=Math.max(44,Math.min(innerHeight-bh-74,hy));
   }
   addEventListener('resize',updateHKSize);
   hk.addEventListener('pointerdown',function(e){
-    if(adminLocked)return;e.stopPropagation();updateHKSize();hDrag=true;
+    if(adminLocked)return;e.stopPropagation();updateHKSize();hDrag=true;hSettling=false;hWasThrown=false;
     hOffX=e.clientX-hx;hOffY=e.clientY-hy;lastPX=e.clientX;lastPY=e.clientY;lastPT=performance.now();
     hvx=0;hvy=0;hvr=0;try{hk.setPointerCapture(e.pointerId)}catch(_){}
   });
@@ -672,33 +676,56 @@ button{font-family:inherit}
     if(!hDrag||adminLocked)return;
     var now=performance.now(),dt=Math.max(8,now-lastPT);
     hx=e.clientX-hOffX;hy=e.clientY-hOffY;
-    hvx=Math.max(-9,Math.min(9,(e.clientX-lastPX)/dt*14));
-    hvy=Math.max(-9,Math.min(9,(e.clientY-lastPY)/dt*14));
-    hrot=Math.max(-24,Math.min(24,-hvx*2));
+    hvx=Math.max(-10,Math.min(10,(e.clientX-lastPX)/dt*14));
+    hvy=Math.max(-10,Math.min(10,(e.clientY-lastPY)/dt*14));
+    hrot=Math.max(-26,Math.min(26,-hvx*2.1));
     lastPX=e.clientX;lastPY=e.clientY;lastPT=now;
   });
-  function releaseHK(){if(!hDrag)return;hDrag=false;hvr=hvx*0.28;if(Math.hypot(hvx,hvy)>3)burst(hx+bw/2,hy+bh/2,4)}
+  function releaseHK(){
+    if(!hDrag)return;hDrag=false;hWasThrown=true;hSettling=false;
+    hvr=hvx*0.32;
+    if(Math.hypot(hvx,hvy)>3)burst(hx+bw/2,hy+bh/2,4);
+  }
   hk.addEventListener('pointerup',releaseHK);hk.addEventListener('pointercancel',releaseHK);
 
-  function hkLoop(){
+  function hkLoop(now){
     if(!paused){
-      if(!hDrag){
-        hx+=hvx;hy+=hvy;hrot+=hvr;
-        hvx*=0.94;hvy*=0.94;hvr*=0.9;
-        var maxX=innerWidth-bw,maxY=innerHeight-bh-118;
-        if(hx<0){hx=0;hvx=-hvx*0.65}else if(hx>maxX){hx=maxX;hvx=-hvx*0.65}
-        if(hy<44){hy=44;hvy=-hvy*0.65}else if(hy>maxY){hy=maxY;hvy=-hvy*0.65}
-        if(Math.hypot(hvx,hvy)<0.12){
-          hx+=(homeX-hx)*0.06;
-          hy+=(homeY-hy)*0.06;
-          hrot+=(0-hrot)*0.08;
+      if(!hDrag&&hWasThrown){
+        var floorY=innerHeight-bh-74;
+        var maxX=innerWidth-bw;
+        if(!hSettling){
+          hvy+=0.14;
+          hx+=hvx;hy+=hvy;hrot+=hvr;
+          hvx*=0.985;hvr*=0.96;
+          if(hx<0){hx=0;hvx=-hvx*0.6;hvr=-hvr*0.6}
+          else if(hx>maxX){hx=maxX;hvx=-hvx*0.6;hvr=-hvr*0.6}
+          if(hy<44){hy=44;hvy=-hvy*0.55}
+          if(hy>=floorY){
+            hy=floorY;
+            if(Math.abs(hvy)>1.4){
+              hvy=-hvy*0.35;
+              hvx*=0.72;
+            }else{
+              hvy=0;
+              hSettling=true;
+              hSettleStart=now||performance.now();
+            }
+          }
+        }else{
+          var elapsed=(now||performance.now())-hSettleStart;
+          var damp=elapsed<1000?0.93:0.75;
+          hx+=hvx;hvx*=damp;hvr*=damp;hrot*=damp;
+          if(hx<0){hx=0;hvx=0}else if(hx>maxX){hx=maxX;hvx=0}
+          if(elapsed>=1000&&Math.abs(hvx)<0.08&&Math.abs(hrot)<0.4){
+            hvx=0;hvy=0;hvr=0;hrot=0;hWasThrown=false;hSettling=false;
+          }
         }
       }
       hk.style.transform='translate3d('+hx+'px,'+hy+'px,0) rotate('+hrot+'deg)';
     }
     requestAnimationFrame(hkLoop);
   }
-  updateHKSize();hkLoop();
+  updateHKSize();requestAnimationFrame(hkLoop);
 })();
 </script>
 </body>
